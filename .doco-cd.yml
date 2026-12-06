@@ -1,0 +1,17 @@
+# The stacks doco-cd deploys from this repository, one YAML document each.
+# https://doco.cd/latest/Deploy-Settings/
+#
+# doco-cd deploys itself from here too: the doco-cd entry must keep the project
+# name it was bootstrapped with (see pulumi/infra/doco-cd.ts).
+name: doco-cd
+working_dir: stacks/doco-cd
+compose_files: [compose.yaml]
+timeout: 120
+---
+name: pangolin
+working_dir: stacks/pangolin
+compose_files: [compose.yaml]
+# decrypted by doco-cd with the host's age key; supplies ${DOMAIN} etc.
+env_files: [secrets.sops.env]
+# pangolin's healthcheck gates gerbil and traefik (up to 15 x 3s)
+timeout: 300

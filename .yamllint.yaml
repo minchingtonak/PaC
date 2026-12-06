@@ -1,0 +1,8 @@
+# yamllint settings for this repository's YAML.
+extends: default
+rules:
+  line-length:
+    # digest-pinned image references and encrypted values cannot be wrapped
+    allow-non-breakable-inline-mappings: true
+  # no file here uses explicit `---` document starts
+  document-start: disable

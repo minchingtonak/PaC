@@ -23,6 +23,8 @@ const SERVER_DEFAULT_SPECS = {
 } as const;
 
 export interface ServerArgs {
+  /** prefix of the Hetzner resource names, which are unique per project */
+  name: string;
   sshPublicKey: pulumi.Input<string>;
   vpsDomain: pulumi.Input<string>;
   resourceIdPrefix: string;
@@ -56,7 +58,7 @@ export class Server extends pulumi.ComponentResource {
     this.firewall = new hcloud.Firewall(
       `${args.resourceIdPrefix}-server-firewall`,
       {
-        name: `${args.resourceIdPrefix}-firewall`,
+        name: `${args.name}-firewall`,
         rules,
       },
       defaultResourceOptions,
@@ -81,7 +83,9 @@ package_update: true
 package_upgrade: true
 package_reboot_if_required: false
 write_files:
-  - path: /etc/ssh/sshd_config.d/ssh-hardening.conf
+  # sshd keeps the first value it reads for a setting, and the image's
+  # 50-cloud-init.conf enables password logins, so this file must sort first.
+  - path: /etc/ssh/sshd_config.d/00-ssh-hardening.conf
     content: |
       PermitRootLogin no
       PasswordAuthentication no
@@ -105,7 +109,7 @@ write_files:
     this.server = new hcloud.Server(
       `${args.resourceIdPrefix}-server`,
       {
-        name: `${args.resourceIdPrefix}-server`,
+        name: `${args.name}-server`,
         ...SERVER_DEFAULT_SPECS,
         userData: this.cloudInit,
         firewallIds: [this.firewall.id.apply(Number)],
