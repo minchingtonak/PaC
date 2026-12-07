@@ -1,11 +1,6 @@
 import * as pulumi from '@pulumi/pulumi';
 import { loadConfiguration, DocoCd, ServerDnsRecords, Server } from './infra';
 
-/**
- * Pulumi provisions the VPS, its firewall and DNS records, and starts doco-cd
- * once. Everything that runs on the VPS (Pangolin, Gerbil, Traefik and doco-cd
- * itself) is deployed by doco-cd from stacks/, see /.doco-cd.yml.
- */
 function main() {
   const config = loadConfiguration();
 
@@ -22,7 +17,7 @@ function main() {
     server: server.server,
     domain: config.dnsZone,
     subdomain: config.dnsSubdomain,
-    resourceIdPrefix: 'pangolin',
+    resourceIdPrefix: 'pangolin-dns',
     porkbunApiKey: config.porkbunApiKey,
     porkbunSecretKey: config.porkbunSecretKey,
   });

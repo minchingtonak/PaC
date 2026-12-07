@@ -29,7 +29,7 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     };
 
     this.provider = new porkbun.Provider(
-      `${args.resourceIdPrefix}-dns-domain-provider`,
+      `${args.resourceIdPrefix}-domain-provider`,
       {
         apiKey: args.porkbunApiKey,
         secretKey: args.porkbunSecretKey,
@@ -38,7 +38,7 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     );
 
     this.baseDnsRecord = new porkbun.DnsRecord(
-      `${args.resourceIdPrefix}-dns-base-dns-record`,
+      `${args.resourceIdPrefix}-base-dns-record`,
       {
         domain: args.domain,
         subdomain: args.subdomain,
@@ -54,7 +54,7 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     );
 
     this.wildcardDnsRecord = new porkbun.DnsRecord(
-      `${args.resourceIdPrefix}-dns-wildcard-dns-record`,
+      `${args.resourceIdPrefix}-wildcard-dns-record`,
       {
         domain: args.domain,
         subdomain: args.subdomain ? `*.${args.subdomain}` : '*',
