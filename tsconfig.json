@@ -12,6 +12,6 @@
     "noImplicitReturns": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["index.ts", "pulumi/**/*"],
+  "include": ["pulumi/**/*"],
   "exclude": ["node_modules/"]
 }

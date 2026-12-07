@@ -1,5 +1,5 @@
 import * as pulumi from '@pulumi/pulumi';
-import { loadConfiguration, DocoCd, ServerDnsRecords, Server } from './pulumi';
+import { loadConfiguration, DocoCd, ServerDnsRecords, Server } from './infra';
 
 /**
  * Pulumi provisions the VPS, its firewall and DNS records, and starts doco-cd

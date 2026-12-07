@@ -20,7 +20,8 @@ services:
           interval: 60
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - data:/data
+      # Its checkout and deployment state, kept on the host for inspection.
+      - /srv/doco-cd/data:/data
     secrets:
       - sops_age_key
     # Runs the image's /healthcheck. A self-update keeps the new version only
@@ -30,9 +31,6 @@ services:
       timeout: 5s
       start_period: 15s
       retries: 3
-
-volumes:
-  data:
 
 secrets:
   sops_age_key:

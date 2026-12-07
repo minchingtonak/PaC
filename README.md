@@ -23,9 +23,10 @@ pac/
 ├── stacks/
 │   ├── doco-cd/            # doco-cd itself: image, repo and branch it tracks
 │   └── pangolin/           # Pangolin + Gerbil + Traefik, secrets.sops.env
-├── pulumi/infra/           # server, DNS and doco-cd bootstrap components
+├── pulumi/
+│   ├── main.ts             # Pulumi entry point
+│   └── infra/              # server, DNS and doco-cd bootstrap components
 ├── sdks/                   # generated Pulumi SDK for the Porkbun provider
-├── index.ts                # Pulumi entry point
 └── Pulumi.<stack>.yaml     # per-stack Pulumi config
 ```
 
@@ -66,9 +67,12 @@ describe the same domain: Pulumi points DNS at the server, and the stack serves 
 
 ## Data
 
-All Pangolin state (sqlite database, Gerbil's WireGuard key, ACME certificates, logs) lives in
-`/srv/pangolin/config` on the VPS. It sits outside the checkout doco-cd deploys from, so a new
-revision never touches it. Hetzner's daily server backups (`backups: true`) cover the whole disk.
+Each stack's state lives under `/srv/<stack>/`, in the directory its container uses for data:
+Pangolin's sqlite database, Gerbil's WireGuard key, ACME certificates and logs in
+`/srv/pangolin/config`, doco-cd's checkout and deployment state in `/srv/doco-cd/data`. Pangolin's
+data sits outside the checkout doco-cd deploys from, so a new revision never touches it. Both are on
+the host rather than in Docker volumes, so they can be inspected directly. Hetzner's daily server
+backups (`backups: true`) cover the whole disk.
 
 ## Creating a stack
 

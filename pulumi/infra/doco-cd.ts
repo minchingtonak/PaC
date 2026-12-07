@@ -22,8 +22,8 @@ const COMPOSE_FILE = path.join(
 // Must match the `sops_age_key` secret in the compose file.
 const AGE_KEY_DIR = '/opt/doco-cd';
 const AGE_KEY_FILE = `${AGE_KEY_DIR}/sops_age_key.txt`;
-// `<project>_<volume>` of the `data` volume in the compose file.
-const DATA_VOLUME = 'doco-cd_data';
+// Must match the `/data` bind mount in the compose file.
+const DATA_DIR = '/srv/doco-cd/data';
 
 export interface DocoCdArgs {
   server: hcloud.Server;
@@ -69,10 +69,10 @@ fi
 # Clones the repository, deploys every stack in .doco-cd.yml once and exits,
 # leaving a doco-cd container that manages itself.
 # https://doco.cd/latest/Advanced/Self-Updating/#bootstrap
-docker volume create ${DATA_VOLUME} >/dev/null
+sudo install -d -m 755 ${DATA_DIR}
 docker run --rm \\
   -v /var/run/docker.sock:/var/run/docker.sock \\
-  -v ${DATA_VOLUME}:/data \\
+  -v ${DATA_DIR}:/data \\
   -v ${AGE_KEY_FILE}:/run/secrets/sops_age_key:ro \\
   -e SOPS_AGE_KEY_FILE=/run/secrets/sops_age_key \\
   -e SELF_UPDATE_ENABLED=true \\
