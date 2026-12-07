@@ -1,16 +1,6 @@
-# Pangolin with Gerbil and Traefik, deployed by doco-cd (see /.doco-cd.yml).
-#
 # ${DOMAIN}, ${ACME_EMAIL} and ${SERVER_SECRET} come from secrets.sops.env,
 # which doco-cd decrypts at deploy time. Edit it with:
 #   sops edit stacks/pangolin/secrets.sops.env
-#
-# The config files are inline `configs:` so that compose interpolates those
-# values into them. doco-cd recreates a service when one of its configs
-# changes; a manual `docker compose up` does not, so add --force-recreate.
-#
-# All state (sqlite db, gerbil's WireGuard key, ACME certificates, logs) lives
-# in /srv/pangolin/config on the host, outside the checkout doco-cd deploys
-# from.
 
 services:
   pangolin:

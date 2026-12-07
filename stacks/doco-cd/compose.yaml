@@ -1,14 +1,6 @@
-# doco-cd polls this repository and deploys the stacks listed in /.doco-cd.yml,
-# this one included, so changing this file (e.g. a Renovate image bump) is
-# rolled out by doco-cd itself. https://doco.cd/latest/Advanced/Self-Updating/
-#
-# Pulumi starts doco-cd once on a fresh host (pulumi/infra/doco-cd.ts), using
-# the image and the repository url/reference from this file.
 services:
   doco-cd:
     image: ghcr.io/kimdre/doco-cd:0.140.0@sha256:4c58275c9d9e6f4afd76e7613751eff40698c9dd180fbfb1353f000b074254ce
-    # No container_name or published ports: self-updates hand over without
-    # downtime.
     restart: unless-stopped
     environment:
       TZ: America/New_York
@@ -20,12 +12,9 @@ services:
           interval: 60
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      # Its checkout and deployment state, kept on the host for inspection.
       - /srv/doco-cd/data:/data
     secrets:
       - sops_age_key
-    # Runs the image's /healthcheck. A self-update keeps the new version only
-    # once it is healthy.
     healthcheck:
       interval: 10s
       timeout: 5s
