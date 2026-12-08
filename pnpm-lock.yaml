@@ -18,8 +18,8 @@ importers:
         specifier: file:sdks/porkbun
         version: file:sdks/porkbun
       '@pulumi/pulumi':
-        specifier: ^3.277.0
-        version: 3.277.0(typescript@5.9.3)
+        specifier: ^3.279.0
+        version: 3.279.0(typescript@5.9.3)
     devDependencies:
       '@types/node':
         specifier: ^26.6.11
@@ -189,8 +189,8 @@ packages:
   '@pulumi/porkbun@file:sdks/porkbun':
     resolution: {directory: sdks/porkbun, type: directory}
 
-  '@pulumi/pulumi@3.277.0':
-    resolution: {integrity: sha512-EvvBo55xmGByLRWjIqp24k4vzmPoKmZ6nTmK8EHzRb9veLCNISN3/Fq4RlJxrEt5+HmNkZveEasI+z0UCgkMxw==}
+  '@pulumi/pulumi@3.279.0':
+    resolution: {integrity: sha512-KcUrOZUKIniGJd9vnJThDXSGW24HRW2AexquhXeJLdRNz+GXwB0C/C1wtSVh2Xzjiway1DFgkpjmWrgTQUiozQ==}
     engines: {node: '>=22'}
     peerDependencies:
       ts-node: '>= 7.0.1 < 12'
@@ -618,7 +618,7 @@ snapshots:
 
   '@pulumi/command@1.3.0(typescript@5.9.3)':
     dependencies:
-      '@pulumi/pulumi': 3.277.0(typescript@5.9.3)
+      '@pulumi/pulumi': 3.279.0(typescript@5.9.3)
     transitivePeerDependencies:
       - supports-color
       - ts-node
@@ -626,7 +626,7 @@ snapshots:
 
   '@pulumi/hcloud@1.43.4(typescript@5.9.3)':
     dependencies:
-      '@pulumi/pulumi': 3.277.0(typescript@5.9.3)
+      '@pulumi/pulumi': 3.279.0(typescript@5.9.3)
     transitivePeerDependencies:
       - supports-color
       - ts-node
@@ -634,14 +634,14 @@ snapshots:
 
   '@pulumi/porkbun@file:sdks/porkbun':
     dependencies:
-      '@pulumi/pulumi': 3.277.0(typescript@4.9.5)
+      '@pulumi/pulumi': 3.279.0(typescript@4.9.5)
       '@types/node': 20.19.43
       typescript: 4.9.5
     transitivePeerDependencies:
       - supports-color
       - ts-node
 
-  '@pulumi/pulumi@3.277.0(typescript@4.9.5)':
+  '@pulumi/pulumi@3.279.0(typescript@4.9.5)':
     dependencies:
       '@grpc/grpc-js': 1.14.3
       '@logdna/tail-file': 2.2.0
@@ -672,7 +672,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@pulumi/pulumi@3.277.0(typescript@5.9.3)':
+  '@pulumi/pulumi@3.279.0(typescript@5.9.3)':
     dependencies:
       '@grpc/grpc-js': 1.14.3
       '@logdna/tail-file': 2.2.0
