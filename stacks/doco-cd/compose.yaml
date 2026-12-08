@@ -8,7 +8,7 @@ services:
       SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
       POLL_CONFIG: |
         - url: https://github.com/minchingtonak/PaC.git
-          reference: refs/heads/feat/doco-cd
+          reference: refs/heads/main
           interval: 60
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
