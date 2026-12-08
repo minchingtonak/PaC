@@ -55,5 +55,5 @@ secrets:
     # Written by Pulumi from the stack's doco-cd#sopsAgeKey config.
     file: /opt/doco-cd/sops_age_key.txt
   apprise_notify_urls:
-    # from secrets.sops.env: poverlevel://<user_key>@<app_token>
-    environment: PUSHOVER_APPRISE_URL
+    # poverlevel://<user_key>@<app_token>
+    file: ./pushover-url.sops.txt

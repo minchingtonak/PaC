@@ -6,8 +6,6 @@
 name: doco-cd
 working_dir: stacks/doco-cd
 compose_files: [compose.yaml]
-# supplies PUSHOVER_APPRISE_URL for the notification secret
-env_files: [secrets.sops.env]
 timeout: 120
 ---
 name: pangolin

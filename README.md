@@ -10,8 +10,7 @@ Runs [Pangolin](https://github.com/fosrl/pangolin) on a Hetzner Cloud VPS.
 ## Secrets
 
 The repository is public, so stack secrets are committed only as
-[SOPS](https://getsops.io/)-encrypted dotenv files (`stacks/*/secrets.sops.env`). doco-cd decrypts
-them at deploy time with the VPS age key.
+[SOPS](https://getsops.io/)-encrypted files. doco-cd decrypts them at deploy time with the VPS age key.
 
 Pulumi's own secrets (Hetzner token, Porkbun keys, SSH keys, the age key) stay in Pulumi config,
 encrypted with the stack passphrase.
