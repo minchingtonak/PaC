@@ -47,5 +47,5 @@ export function getDnsRecordsOutput(args: GetDnsRecordsOutputArgs, opts?: pulumi
  */
 export interface GetDnsRecordsOutputArgs {
     domain: pulumi.Input<string>;
-    filter?: pulumi.Input<inputs.GetDnsRecordsFilterArgs>;
+    filter?: pulumi.Input<inputs.GetDnsRecordsFilterArgs | undefined>;
 }

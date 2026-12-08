@@ -1,31 +1,50 @@
 {
     "compilerOptions": {
+        // Output
         "outDir": "bin",
-        "target": "ES2020",
-        "module": "commonjs",
-        "moduleResolution": "node",
         "declaration": true,
+        "declarationMap": true,
         "sourceMap": true,
         "stripInternal": true,
-        "experimentalDecorators": true,
+        // Environment
+        "target": "ES2022",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "moduleDetection": "force",
+        "types": ["node"],
+        // Type Checking
+        "strict": true,
         "noFallthroughCasesInSwitch": true,
-        "forceConsistentCasingInFileNames": true,
-        "strict": true
+        "noImplicitReturns": true,
+        "skipLibCheck": true
     },
     "files": [
         "config/index.ts",
         "config/vars.ts",
         "dnsRecord.ts",
+        "dnssecRecord.ts",
+        "domain.ts",
+        "domainAutoRenewSetting.ts",
         "domainNameservers.ts",
+        "emailForward.ts",
+        "getAccountBalance.ts",
+        "getApiSpendSettings.ts",
         "getDnsRecord.ts",
         "getDnsRecords.ts",
+        "getDnssecRecords.ts",
+        "getDomain.ts",
         "getDomainNameservers.ts",
         "getDomains.ts",
+        "getEmailForwards.ts",
+        "getGlueRecords.ts",
+        "getUrlForwards.ts",
+        "glueRecord.ts",
         "index.ts",
         "provider.ts",
         "types/index.ts",
         "types/input.ts",
         "types/output.ts",
+        "urlForward.ts",
         "utilities.ts"
     ]
 }

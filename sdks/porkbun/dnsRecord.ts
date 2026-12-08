@@ -33,34 +33,38 @@ export class DnsRecord extends pulumi.CustomResource {
     }
 
     /**
-     * The answer content for the record. Please see the DNS management popup from the domain management console for proper
-     * formatting of each record type.
+     * The record value.
      */
     declare public readonly content: pulumi.Output<string>;
     /**
-     * The domain for the record being created.
+     * <span style="color:red">(Force new)</span> The domain name.
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
      * The full name of the record being created, including the subdomain and the domain itself.
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
-    declare public /*out*/ readonly notes: pulumi.Output<string>;
     /**
-     * The priority of the record for those that support it.
+     * Optional notes to store with the record. Not served in DNS.
+     */
+    declare public readonly notes: pulumi.Output<string>;
+    /**
+     * The priority for `MX` and `SRV` records. Defaults to 0 if omitted.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
-     * The subdomain for the record being created, not including the domain itself. Omit to create a record on the root domain.
-     * Use * to create a wildcard record.
+     * <span style="color:red">(Force new)</span> The subdomain for the record being created, not including the domain itself.
+     * Omit to create a record on the root domain. Use * to create a wildcard record.
      */
     declare public readonly subdomain: pulumi.Output<string | undefined>;
     /**
-     * The time to live in seconds for the record. The minimum and the default is 600 seconds.
+     * Time to live in seconds. Minimum is determined by account settings (typically 600). Defaults to the account minimum if
+     * omitted or 0.
      */
     declare public readonly ttl: pulumi.Output<number>;
     /**
-     * The type of record being created. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * The DNS record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`,
+     * `SVCB`.
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -98,12 +102,12 @@ export class DnsRecord extends pulumi.CustomResource {
             }
             resourceInputs["content"] = args?.content;
             resourceInputs["domain"] = args?.domain;
+            resourceInputs["notes"] = args?.notes;
             resourceInputs["priority"] = args?.priority;
             resourceInputs["subdomain"] = args?.subdomain;
             resourceInputs["ttl"] = args?.ttl;
             resourceInputs["type"] = args?.type;
             resourceInputs["name"] = undefined /*out*/;
-            resourceInputs["notes"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DnsRecord.__pulumiType, name, resourceInputs, opts, false /*dependency*/, utilities.getPackage());
@@ -115,36 +119,40 @@ export class DnsRecord extends pulumi.CustomResource {
  */
 export interface DnsRecordState {
     /**
-     * The answer content for the record. Please see the DNS management popup from the domain management console for proper
-     * formatting of each record type.
+     * The record value.
      */
-    content?: pulumi.Input<string>;
+    content?: pulumi.Input<string | undefined>;
     /**
-     * The domain for the record being created.
+     * <span style="color:red">(Force new)</span> The domain name.
      */
-    domain?: pulumi.Input<string>;
+    domain?: pulumi.Input<string | undefined>;
     /**
      * The full name of the record being created, including the subdomain and the domain itself.
      */
-    name?: pulumi.Input<string>;
-    notes?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the record for those that support it.
+     * Optional notes to store with the record. Not served in DNS.
      */
-    priority?: pulumi.Input<number>;
+    notes?: pulumi.Input<string | undefined>;
     /**
-     * The subdomain for the record being created, not including the domain itself. Omit to create a record on the root domain.
-     * Use * to create a wildcard record.
+     * The priority for `MX` and `SRV` records. Defaults to 0 if omitted.
      */
-    subdomain?: pulumi.Input<string>;
+    priority?: pulumi.Input<number | undefined>;
     /**
-     * The time to live in seconds for the record. The minimum and the default is 600 seconds.
+     * <span style="color:red">(Force new)</span> The subdomain for the record being created, not including the domain itself.
+     * Omit to create a record on the root domain. Use * to create a wildcard record.
      */
-    ttl?: pulumi.Input<number>;
+    subdomain?: pulumi.Input<string | undefined>;
     /**
-     * The type of record being created. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * Time to live in seconds. Minimum is determined by account settings (typically 600). Defaults to the account minimum if
+     * omitted or 0.
      */
-    type?: pulumi.Input<string>;
+    ttl?: pulumi.Input<number | undefined>;
+    /**
+     * The DNS record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`,
+     * `SVCB`.
+     */
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -152,29 +160,34 @@ export interface DnsRecordState {
  */
 export interface DnsRecordArgs {
     /**
-     * The answer content for the record. Please see the DNS management popup from the domain management console for proper
-     * formatting of each record type.
+     * The record value.
      */
     content: pulumi.Input<string>;
     /**
-     * The domain for the record being created.
+     * <span style="color:red">(Force new)</span> The domain name.
      */
     domain: pulumi.Input<string>;
     /**
-     * The priority of the record for those that support it.
+     * Optional notes to store with the record. Not served in DNS.
      */
-    priority?: pulumi.Input<number>;
+    notes?: pulumi.Input<string | undefined>;
     /**
-     * The subdomain for the record being created, not including the domain itself. Omit to create a record on the root domain.
-     * Use * to create a wildcard record.
+     * The priority for `MX` and `SRV` records. Defaults to 0 if omitted.
      */
-    subdomain?: pulumi.Input<string>;
+    priority?: pulumi.Input<number | undefined>;
     /**
-     * The time to live in seconds for the record. The minimum and the default is 600 seconds.
+     * <span style="color:red">(Force new)</span> The subdomain for the record being created, not including the domain itself.
+     * Omit to create a record on the root domain. Use * to create a wildcard record.
      */
-    ttl?: pulumi.Input<number>;
+    subdomain?: pulumi.Input<string | undefined>;
     /**
-     * The type of record being created. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * Time to live in seconds. Minimum is determined by account settings (typically 600). Defaults to the account minimum if
+     * omitted or 0.
+     */
+    ttl?: pulumi.Input<number | undefined>;
+    /**
+     * The DNS record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`,
+     * `SVCB`.
      */
     type: pulumi.Input<string>;
 }

@@ -5,36 +5,198 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface GetApiSpendSettingsSettings {
+    /**
+     * Whether automatic balance top-up is enabled.
+     */
+    autoTopup: boolean;
+    /**
+     * Send an alert email when balance drops below this amount (cents). `null` = disabled.
+     */
+    lowBalanceAlert: number;
+    /**
+     * Maximum API spend per calendar month in cents. `null` means no limit.
+     */
+    monthlySpendLimit: number;
+    /**
+     * Amount to add during an auto top-up (cents).
+     */
+    topupAmount: number;
+    /**
+     * Trigger auto top-up when balance falls below this amount (cents). `null` = disabled.
+     */
+    topupThreshold: number;
+}
+
 export interface GetDnsRecordsFilter {
     /**
-     * Record subdomain.
+     * Record subdomain. Also requires: `type`.
      */
     subdomain?: string;
     /**
-     * Record type. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * Record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`, `SVCB`.
      */
     type?: string;
 }
 
 export interface GetDnsRecordsRecord {
+    /**
+     * The record value.
+     */
     content: string;
+    /**
+     * The record ID.
+     */
     id: string;
+    /**
+     * The full name of the record being created, including the subdomain and the domain itself.
+     */
     name: string;
+    /**
+     * Notes for the DNS record. Not served in DNS.
+     */
     notes: string;
+    /**
+     * The priority for `MX` and `SRV` records. Defaults to 0 if omitted.
+     */
     priority: number;
+    /**
+     * Time to live in seconds. Minimum is determined by account settings (typically 600). Defaults to the account minimum if omitted or 0.
+     */
     ttl: number;
+    /**
+     * The DNS record type.
+     */
     type: string;
 }
 
+export interface GetDnssecRecordsRecord {
+    /**
+     * DS Data algorithm number (e.g. 13 for ECDSA P-256 SHA-256).
+     */
+    alg: string;
+    /**
+     * Hex-encoded digest value.
+     */
+    digest: string;
+    /**
+     * Digest type number (e.g. 2 for SHA-256).
+     */
+    digestType: string;
+    /**
+     * DNSSEC key tag.
+     */
+    keyTag: string;
+    /**
+     * Public key.
+     */
+    pubKey: string;
+}
+
 export interface GetDomainsDomain {
+    /**
+     * Indicates whether API access is enabled for the domain.
+     */
+    apiAccess: boolean;
+    /**
+     * Indicates whether the domain will automatically renew before its expiration date.
+     */
     autoRenew: boolean;
+    /**
+     * The creation date of the domain.
+     */
     createDate: string;
+    /**
+     * Fully qualified domain name in the authenticated account.
+     */
     domain: string;
+    /**
+     * The expiration date of the domain.
+     */
     expireDate: string;
+    /**
+     * Indicates if the domain is registered with an external, third-party registrar.
+     */
     notLocal: boolean;
+    /**
+     * Indicates if the Registrar Lock/Transfer Lock is enabled to prevent unauthorized domain transfers.
+     */
     securityLock: boolean;
+    /**
+     * The status of the domain.
+     */
     status: string;
+    /**
+     * The TLD of the domain.
+     */
     tld: string;
+    /**
+     * Indicates if WHOIS privacy protection is active to hide personal registrant details from the public WHOIS database.
+     */
     whoisPrivacy: boolean;
+}
+
+export interface GetEmailForwardsEmailForward {
+    /**
+     * The forwarded address: the part before the `@`.
+     */
+    address: string;
+    /**
+     * When the forward was created.
+     */
+    created: string;
+    /**
+     * The mailbox mail is delivered to.
+     */
+    forwardTo: string;
+}
+
+export interface GetEmailForwardsLimits {
+    /**
+     * The maximum number of forwards allowed.
+     */
+    max: number;
+    /**
+     * The number of forwards in use.
+     */
+    used: number;
+}
+
+export interface GetGlueRecordsHosts {
+    /**
+     * The IP addresses (IPv4 and/or IPv6) associated with the host record.
+     */
+    ips: string[];
+}
+
+export interface GetUrlForwardsUrlForward {
+    /**
+     * The record ID.
+     */
+    id: string;
+    /**
+     * Whether to append the request URI path to the forwarding destination.
+     */
+    includePath: boolean;
+    /**
+     * The destination URL to forward to.
+     */
+    location: string;
+    /**
+     * The exact redirect type; takes precedence over `type` when supplied. `301` = permanent, `302` or `307` = temporary (this is how you request 307), `masked` = URL masking.
+     */
+    redirectType: string;
+    /**
+     * The subdomain portion only (optional, leave blank or omit for root domain). Alphanumeric and hyphens only.
+     */
+    subdomain: string;
+    /**
+     * Redirect kind. `permanent` = HTTP 301; `temporary` = HTTP 302 (default); `masked` = loads the destination in a frame (URL masking).
+     */
+    type: string;
+    /**
+     * Whether to also forward all subdomains of the forwarded subdomain.
+     */
+    wildcard: boolean;
 }
 

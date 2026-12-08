@@ -10,10 +10,40 @@ export type DnsRecord = import("./dnsRecord").DnsRecord;
 export const DnsRecord: typeof import("./dnsRecord").DnsRecord = null as any;
 utilities.lazyLoad(exports, ["DnsRecord"], () => require("./dnsRecord"));
 
+export { DnssecRecordArgs, DnssecRecordState } from "./dnssecRecord";
+export type DnssecRecord = import("./dnssecRecord").DnssecRecord;
+export const DnssecRecord: typeof import("./dnssecRecord").DnssecRecord = null as any;
+utilities.lazyLoad(exports, ["DnssecRecord"], () => require("./dnssecRecord"));
+
+export { DomainArgs, DomainState } from "./domain";
+export type Domain = import("./domain").Domain;
+export const Domain: typeof import("./domain").Domain = null as any;
+utilities.lazyLoad(exports, ["Domain"], () => require("./domain"));
+
+export { DomainAutoRenewSettingArgs, DomainAutoRenewSettingState } from "./domainAutoRenewSetting";
+export type DomainAutoRenewSetting = import("./domainAutoRenewSetting").DomainAutoRenewSetting;
+export const DomainAutoRenewSetting: typeof import("./domainAutoRenewSetting").DomainAutoRenewSetting = null as any;
+utilities.lazyLoad(exports, ["DomainAutoRenewSetting"], () => require("./domainAutoRenewSetting"));
+
 export { DomainNameserversArgs, DomainNameserversState } from "./domainNameservers";
 export type DomainNameservers = import("./domainNameservers").DomainNameservers;
 export const DomainNameservers: typeof import("./domainNameservers").DomainNameservers = null as any;
 utilities.lazyLoad(exports, ["DomainNameservers"], () => require("./domainNameservers"));
+
+export { EmailForwardArgs, EmailForwardState } from "./emailForward";
+export type EmailForward = import("./emailForward").EmailForward;
+export const EmailForward: typeof import("./emailForward").EmailForward = null as any;
+utilities.lazyLoad(exports, ["EmailForward"], () => require("./emailForward"));
+
+export { GetAccountBalanceResult } from "./getAccountBalance";
+export const getAccountBalance: typeof import("./getAccountBalance").getAccountBalance = null as any;
+export const getAccountBalanceOutput: typeof import("./getAccountBalance").getAccountBalanceOutput = null as any;
+utilities.lazyLoad(exports, ["getAccountBalance","getAccountBalanceOutput"], () => require("./getAccountBalance"));
+
+export { GetApiSpendSettingsResult } from "./getApiSpendSettings";
+export const getApiSpendSettings: typeof import("./getApiSpendSettings").getApiSpendSettings = null as any;
+export const getApiSpendSettingsOutput: typeof import("./getApiSpendSettings").getApiSpendSettingsOutput = null as any;
+utilities.lazyLoad(exports, ["getApiSpendSettings","getApiSpendSettingsOutput"], () => require("./getApiSpendSettings"));
 
 export { GetDnsRecordArgs, GetDnsRecordResult, GetDnsRecordOutputArgs } from "./getDnsRecord";
 export const getDnsRecord: typeof import("./getDnsRecord").getDnsRecord = null as any;
@@ -25,6 +55,16 @@ export const getDnsRecords: typeof import("./getDnsRecords").getDnsRecords = nul
 export const getDnsRecordsOutput: typeof import("./getDnsRecords").getDnsRecordsOutput = null as any;
 utilities.lazyLoad(exports, ["getDnsRecords","getDnsRecordsOutput"], () => require("./getDnsRecords"));
 
+export { GetDnssecRecordsArgs, GetDnssecRecordsResult, GetDnssecRecordsOutputArgs } from "./getDnssecRecords";
+export const getDnssecRecords: typeof import("./getDnssecRecords").getDnssecRecords = null as any;
+export const getDnssecRecordsOutput: typeof import("./getDnssecRecords").getDnssecRecordsOutput = null as any;
+utilities.lazyLoad(exports, ["getDnssecRecords","getDnssecRecordsOutput"], () => require("./getDnssecRecords"));
+
+export { GetDomainArgs, GetDomainResult, GetDomainOutputArgs } from "./getDomain";
+export const getDomain: typeof import("./getDomain").getDomain = null as any;
+export const getDomainOutput: typeof import("./getDomain").getDomainOutput = null as any;
+utilities.lazyLoad(exports, ["getDomain","getDomainOutput"], () => require("./getDomain"));
+
 export { GetDomainNameserversArgs, GetDomainNameserversResult, GetDomainNameserversOutputArgs } from "./getDomainNameservers";
 export const getDomainNameservers: typeof import("./getDomainNameservers").getDomainNameservers = null as any;
 export const getDomainNameserversOutput: typeof import("./getDomainNameservers").getDomainNameserversOutput = null as any;
@@ -35,8 +75,33 @@ export const getDomains: typeof import("./getDomains").getDomains = null as any;
 export const getDomainsOutput: typeof import("./getDomains").getDomainsOutput = null as any;
 utilities.lazyLoad(exports, ["getDomains","getDomainsOutput"], () => require("./getDomains"));
 
+export { GetEmailForwardsArgs, GetEmailForwardsResult, GetEmailForwardsOutputArgs } from "./getEmailForwards";
+export const getEmailForwards: typeof import("./getEmailForwards").getEmailForwards = null as any;
+export const getEmailForwardsOutput: typeof import("./getEmailForwards").getEmailForwardsOutput = null as any;
+utilities.lazyLoad(exports, ["getEmailForwards","getEmailForwardsOutput"], () => require("./getEmailForwards"));
+
+export { GetGlueRecordsArgs, GetGlueRecordsResult, GetGlueRecordsOutputArgs } from "./getGlueRecords";
+export const getGlueRecords: typeof import("./getGlueRecords").getGlueRecords = null as any;
+export const getGlueRecordsOutput: typeof import("./getGlueRecords").getGlueRecordsOutput = null as any;
+utilities.lazyLoad(exports, ["getGlueRecords","getGlueRecordsOutput"], () => require("./getGlueRecords"));
+
+export { GetUrlForwardsArgs, GetUrlForwardsResult, GetUrlForwardsOutputArgs } from "./getUrlForwards";
+export const getUrlForwards: typeof import("./getUrlForwards").getUrlForwards = null as any;
+export const getUrlForwardsOutput: typeof import("./getUrlForwards").getUrlForwardsOutput = null as any;
+utilities.lazyLoad(exports, ["getUrlForwards","getUrlForwardsOutput"], () => require("./getUrlForwards"));
+
+export { GlueRecordArgs, GlueRecordState } from "./glueRecord";
+export type GlueRecord = import("./glueRecord").GlueRecord;
+export const GlueRecord: typeof import("./glueRecord").GlueRecord = null as any;
+utilities.lazyLoad(exports, ["GlueRecord"], () => require("./glueRecord"));
+
 export * from "./provider";
 import { Provider } from "./provider";
+
+export { UrlForwardArgs, UrlForwardState } from "./urlForward";
+export type UrlForward = import("./urlForward").UrlForward;
+export const UrlForward: typeof import("./urlForward").UrlForward = null as any;
+utilities.lazyLoad(exports, ["UrlForward"], () => require("./urlForward"));
 
 
 // Export sub-modules:
@@ -54,15 +119,33 @@ const _module = {
         switch (type) {
             case "porkbun:index/dnsRecord:DnsRecord":
                 return new DnsRecord(name, <any>undefined, { urn })
+            case "porkbun:index/dnssecRecord:DnssecRecord":
+                return new DnssecRecord(name, <any>undefined, { urn })
+            case "porkbun:index/domain:Domain":
+                return new Domain(name, <any>undefined, { urn })
+            case "porkbun:index/domainAutoRenewSetting:DomainAutoRenewSetting":
+                return new DomainAutoRenewSetting(name, <any>undefined, { urn })
             case "porkbun:index/domainNameservers:DomainNameservers":
                 return new DomainNameservers(name, <any>undefined, { urn })
+            case "porkbun:index/emailForward:EmailForward":
+                return new EmailForward(name, <any>undefined, { urn })
+            case "porkbun:index/glueRecord:GlueRecord":
+                return new GlueRecord(name, <any>undefined, { urn })
+            case "porkbun:index/urlForward:UrlForward":
+                return new UrlForward(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("porkbun", "index/dnsRecord", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/dnssecRecord", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/domain", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/domainAutoRenewSetting", _module)
 pulumi.runtime.registerResourceModule("porkbun", "index/domainNameservers", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/emailForward", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/glueRecord", _module)
+pulumi.runtime.registerResourceModule("porkbun", "index/urlForward", _module)
 pulumi.runtime.registerResourcePackage("porkbun", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

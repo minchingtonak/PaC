@@ -30,7 +30,7 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly apiKey: pulumi.Output<string | undefined>;
     /**
-     * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json`. It can be sourced from the
+     * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json/v3`. It can be sourced from the
      * `PORKBUN_BASE_URL` environment variable.
      */
     declare public readonly baseUrl: pulumi.Output<string | undefined>;
@@ -78,16 +78,16 @@ export interface ProviderArgs {
     /**
      * The API key for the Porkbun account. It can be sourced from the `PORKBUN_API_KEY` environment variable.
      */
-    apiKey?: pulumi.Input<string>;
+    apiKey?: pulumi.Input<string | undefined>;
     /**
-     * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json`. It can be sourced from the
+     * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json/v3`. It can be sourced from the
      * `PORKBUN_BASE_URL` environment variable.
      */
-    baseUrl?: pulumi.Input<string>;
+    baseUrl?: pulumi.Input<string | undefined>;
     /**
      * The secret API key for the Porkbun account. It can be sourced from the `PORKBUN_SECRET_KEY` environment variable.
      */
-    secretKey?: pulumi.Input<string>;
+    secretKey?: pulumi.Input<string | undefined>;
 }
 
 export namespace Provider {

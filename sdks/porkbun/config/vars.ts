@@ -19,7 +19,7 @@ Object.defineProperty(exports, "apiKey", {
 });
 
 /**
- * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json`. It can be sourced from the
+ * The base URL for the Porkbun API. Defaults to `https://api.porkbun.com/api/json/v3`. It can be sourced from the
  * `PORKBUN_BASE_URL` environment variable.
  */
 export declare const baseUrl: string | undefined;
