@@ -1,5 +1,4 @@
 allowBuilds:
   '@pulumi/command': true
   '@pulumi/porkbun': true
-  '@pulumi/porkbun@file:sdks/porkbun': true
   protobufjs: true
