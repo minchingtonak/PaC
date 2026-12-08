@@ -2,8 +2,30 @@ name: Pulumi with PR Review
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'pulumi/**'
+      - 'Pulumi.yaml'
+      - 'Pulumi.prod.yaml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.json'
+      - 'sdks/**'
+      - 'stacks/doco-cd/compose.yaml'
+      - '.github/workflows/deploy-homelab.yaml'
   push:
     branches: [main]
+    paths:
+      - 'pulumi/**'
+      - 'Pulumi.yaml'
+      - 'Pulumi.prod.yaml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.json'
+      - 'sdks/**'
+      - 'stacks/doco-cd/compose.yaml'
+      - '.github/workflows/deploy-homelab.yaml'
 
 permissions:
   actions: write
