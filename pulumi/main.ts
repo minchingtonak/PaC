@@ -1,41 +1,37 @@
-import {
-  loadConfiguration,
-  ServerDnsRecords,
-  AppDeployment,
-  Server,
-} from './pulumi';
+import * as pulumi from '@pulumi/pulumi';
+import { loadConfiguration, DocoCd, ServerDnsRecords, Server } from './infra';
 
 function main() {
   const config = loadConfiguration();
 
   const server = new Server('pangolin-server', {
+    // Hetzner names are unique per project, so each stack gets its own.
+    name: `pangolin-${pulumi.getStack()}`,
     sshPublicKey: config.sshPublicKeyAkmin,
-    vpsDomain: config.vpsDomain,
+    vpsDomain: config.domain,
     resourceIdPrefix: 'pangolin',
     backups: true,
   });
 
   new ServerDnsRecords('pangolin-dns', {
     server: server.server,
-    domain: config.vpsDomain,
-    resourceIdPrefix: 'pangolin',
+    domain: config.dnsZone,
+    subdomain: config.dnsSubdomain,
+    resourceIdPrefix: 'pangolin-dns',
     porkbunApiKey: config.porkbunApiKey,
     porkbunSecretKey: config.porkbunSecretKey,
   });
 
   const rebootCommand = server.initializeAndReboot(config.sshPrivateKeyAkmin);
 
-  new AppDeployment('pangolin-app', {
+  new DocoCd('doco-cd', {
     server: server.server,
     sshPrivateKey: config.sshPrivateKeyAkmin,
-    stackName: 'pangolin',
-    localStackDirectory: './pangolin',
-    templateEnvironment: {
-      DOMAIN: config.vpsDomain,
-      ACME_EMAIL: config.acmeEmail,
-    },
+    sopsAgeKey: config.sopsAgeKey,
     dependsOn: rebootCommand,
   });
+
+  return server.server.ipv4Address;
 }
 
-main();
+export const serverIpv4 = main();

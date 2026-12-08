@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
+    "rootDir": "./pulumi",
     "outDir": "bin",
     "target": "es2021",
     "module": "commonjs",
@@ -12,6 +13,6 @@
     "noImplicitReturns": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["index.ts", "pulumi/**/*"],
+  "include": ["pulumi/**/*"],
   "exclude": ["node_modules/"]
 }

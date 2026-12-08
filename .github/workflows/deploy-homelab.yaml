@@ -47,7 +47,7 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           command: preview
-          stack-name: dev
+          stack-name: prod
           work-dir: ./
           comment-on-pr: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -62,7 +62,7 @@ jobs:
         continue-on-error: true
         with:
           command: preview
-          stack-name: dev
+          stack-name: prod
           work-dir: ./
           comment-on-pr: false
           expect-no-changes: true
@@ -137,7 +137,7 @@ jobs:
         uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7 # v7
         with:
           command: up
-          stack-name: dev
+          stack-name: prod
           comment-on-pr: false
           work-dir: ./
         env:

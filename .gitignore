@@ -1,3 +1,5 @@
 /bin/
 /node_modules/
 tmp/
+# local copies of server state (gerbil key, sqlite db, rendered secrets)
+/backup-pangolin/

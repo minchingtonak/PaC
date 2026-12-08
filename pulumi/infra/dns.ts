@@ -5,6 +5,8 @@ import * as porkbun from '@pulumi/porkbun';
 export interface ServerDnsArgs {
   server: hcloud.Server;
   domain: pulumi.Input<string>;
+  /** create the records under this label of `domain` instead of its apex */
+  subdomain?: string;
   resourceIdPrefix: string;
   porkbunApiKey: pulumi.Input<string>;
   porkbunSecretKey: pulumi.Input<string>;
@@ -27,7 +29,7 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     };
 
     this.provider = new porkbun.Provider(
-      `${args.resourceIdPrefix}-dns-domain-provider`,
+      `${args.resourceIdPrefix}-domain-provider`,
       {
         apiKey: args.porkbunApiKey,
         secretKey: args.porkbunSecretKey,
@@ -36,9 +38,10 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     );
 
     this.baseDnsRecord = new porkbun.DnsRecord(
-      `${args.resourceIdPrefix}-dns-base-dns-record`,
+      `${args.resourceIdPrefix}-base-dns-record`,
       {
         domain: args.domain,
+        subdomain: args.subdomain,
         content: args.server.ipv4Address,
         type: 'A',
       },
@@ -51,10 +54,10 @@ export class ServerDnsRecords extends pulumi.ComponentResource {
     );
 
     this.wildcardDnsRecord = new porkbun.DnsRecord(
-      `${args.resourceIdPrefix}-dns-wildcard-dns-record`,
+      `${args.resourceIdPrefix}-wildcard-dns-record`,
       {
         domain: args.domain,
-        subdomain: '*',
+        subdomain: args.subdomain ? `*.${args.subdomain}` : '*',
         content: args.server.ipv4Address,
         type: 'A',
       },
