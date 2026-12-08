@@ -7,23 +7,23 @@ import * as outputs from "../types/output";
 
 export interface GetDnsRecordsFilter {
     /**
-     * Record subdomain.
+     * Record subdomain. Also requires: `type`.
      */
     subdomain?: string;
     /**
-     * Record type. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * Record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`, `SVCB`.
      */
     type?: string;
 }
 
 export interface GetDnsRecordsFilterArgs {
     /**
-     * Record subdomain.
+     * Record subdomain. Also requires: `type`.
      */
-    subdomain?: pulumi.Input<string>;
+    subdomain?: pulumi.Input<string | undefined>;
     /**
-     * Record type. Valid types are: A, MX, CNAME, ALIAS, TXT, NS, AAAA, SRV, TLSA, CAA, HTTPS, SVCB.
+     * Record type. Valid values: `A`, `MX`, `CNAME`, `ALIAS`, `TXT`, `NS`, `AAAA`, `SRV`, `TLSA`, `CAA`, `HTTPS`, `SVCB`.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }
 

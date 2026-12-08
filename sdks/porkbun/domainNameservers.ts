@@ -32,7 +32,13 @@ export class DomainNameservers extends pulumi.CustomResource {
         return obj['__pulumiType'] === DomainNameservers.__pulumiType;
     }
 
+    /**
+     * <span style="color:red">(Force new)</span> The domain name for which to manage the authoritative name servers.
+     */
     declare public readonly domain: pulumi.Output<string>;
+    /**
+     * The authoritative name servers for the domain. Must contain at least 1 element.
+     */
     declare public readonly nameservers: pulumi.Output<string[]>;
 
     /**
@@ -70,14 +76,26 @@ export class DomainNameservers extends pulumi.CustomResource {
  * Input properties used for looking up and filtering DomainNameservers resources.
  */
 export interface DomainNameserversState {
-    domain?: pulumi.Input<string>;
-    nameservers?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * <span style="color:red">(Force new)</span> The domain name for which to manage the authoritative name servers.
+     */
+    domain?: pulumi.Input<string | undefined>;
+    /**
+     * The authoritative name servers for the domain. Must contain at least 1 element.
+     */
+    nameservers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 /**
  * The set of arguments for constructing a DomainNameservers resource.
  */
 export interface DomainNameserversArgs {
+    /**
+     * <span style="color:red">(Force new)</span> The domain name for which to manage the authoritative name servers.
+     */
     domain: pulumi.Input<string>;
+    /**
+     * The authoritative name servers for the domain. Must contain at least 1 element.
+     */
     nameservers: pulumi.Input<pulumi.Input<string>[]>;
 }
