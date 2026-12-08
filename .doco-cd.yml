@@ -6,6 +6,8 @@
 name: doco-cd
 working_dir: stacks/doco-cd
 compose_files: [compose.yaml]
+# supplies PUSHOVER_APPRISE_URL for the notification secret
+env_files: [secrets.sops.env]
 timeout: 120
 ---
 name: pangolin
@@ -15,3 +17,6 @@ compose_files: [compose.yaml]
 env_files: [secrets.sops.env]
 # pangolin's healthcheck gates gerbil and traefik (up to 15 x 3s)
 timeout: 300
+# restart a container that turns unhealthy or is OOM-killed, and notify
+reconciliation:
+  events: [unhealthy, oom]

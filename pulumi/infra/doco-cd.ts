@@ -116,7 +116,10 @@ function readComposeFile() {
   };
 
   return {
-    image: find(/^\s*image:\s*(\S+)\s*$/m, 'the doco-cd image'),
+    image: find(
+      /^\s*image:\s*(ghcr\.io\/kimdre\/doco-cd:\S+)\s*$/m,
+      'the doco-cd image',
+    ),
     repoUrl: find(/^\s*-\s*url:\s*(\S+)\s*$/m, 'the POLL_CONFIG url'),
     reference: find(/^\s*reference:\s*(\S+)\s*$/m, 'the POLL_CONFIG reference'),
   };
