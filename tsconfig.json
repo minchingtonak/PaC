@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
+    "rootDir": "./pulumi",
     "outDir": "bin",
     "target": "es2021",
     "module": "commonjs",
