@@ -1,46 +1,40 @@
 {
   // https://docs.renovatebot.com/configuration-options
-  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   // https://emmer.dev/blog/keep-docker-base-images-updated-with-renovate
   // https://nickcunningh.am/blog/how-to-automate-version-updates-for-your-self-hosted-docker-containers-with-gitea-renovate-and-komodo
-  extends: [
-    'config:recommended',
-    'helpers:pinGitHubActionDigests',
-    'github>minchingtonak/PaC//.renovate/labels.json5'
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "github>minchingtonak/PaC//.renovate/labels.json5",
   ],
-  dependencyDashboard: true,
-  dependencyDashboardTitle: 'Renovate Dashboard',
-  schedule: 'on saturday',
-  timezone: 'America/New_York',
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Renovate Dashboard",
+  // all day friday: renovate checks this window when a job happens to run, so a
+  // narrow hour is silently skipped whenever the hosted bot doesn't fire inside it
+  "schedule": "* * * * 5",
+  "timezone": "America/New_York",
   // always open vulnerability-fixing pull requests immediately
-  vulnerabilityAlerts: {
-    labels: [
-      'security',
-    ],
-    schedule: 'at any time',
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "schedule": "at any time",
   },
-  ignoreUnstable: true,
-  minimumReleaseAge: '4 days',
-  minimumReleaseAgeBehaviour: 'timestamp-optional',
-  prHourlyLimit: 0,
-  prConcurrentLimit: 0,
-  ignorePaths: [
-    'sdks/**',
-  ],
-  rangeStrategy: 'bump',
-  pruneStaleBranches: false,
-  packageRules: [
+  "ignoreUnstable": true,
+  "minimumReleaseAge": "4 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "ignorePaths": ["sdks/**"],
+  "rangeStrategy": "bump",
+  "pruneStaleBranches": false,
+  "packageRules": [
     {
-      matchCategories: [
-        'docker',
-      ],
-      pinDigests: true,
+      "matchCategories": ["docker"],
+      "pinDigests": true,
     },
     {
-      matchPackageNames: [
-        'fosrl/pangolin',
-      ],
-      versioning: 'regex:^(?<compatibility>ee)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+      "matchPackageNames": ["fosrl/pangolin"],
+      "versioning": "regex:^(?<compatibility>ee)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
     },
   ],
 }
